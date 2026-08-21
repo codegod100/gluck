@@ -1,0 +1,14 @@
+[cells]
+  gleam = .
+  toolchains = toolchains
+  none = none
+
+[cell_aliases]
+  root = gleam
+
+[parser]
+  target_platform_detector_spec = target:gleam//...->gleam//platforms:default \
+    target:toolchains//...->gleam//platforms:default
+
+[build]
+  execution_platforms = gleam//platforms:default

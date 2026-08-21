@@ -1,0 +1,6 @@
+load(":defs.bzl", "default_platform")
+
+default_platform(
+    name = "default",
+    visibility = ["PUBLIC"],
+)

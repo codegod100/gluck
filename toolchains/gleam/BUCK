@@ -1,0 +1,6 @@
+load(":defs.bzl", "system_gleam_toolchain")
+
+system_gleam_toolchain(
+    name = "gleam",
+    visibility = ["PUBLIC"],
+)

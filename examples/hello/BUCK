@@ -1,0 +1,14 @@
+load("//gleam_rules:defs.bzl", "gleam_binary", "gleam_library")
+
+gleam_library(
+    name = "hello_lib",
+    srcs = glob(["src/**/*.gleam"]),
+    manifest = "gleam.toml",
+)
+
+gleam_binary(
+    name = "hello",
+    srcs = glob(["src/**/*.gleam"]),
+    manifest = "gleam.toml",
+    module = "hello",
+)
