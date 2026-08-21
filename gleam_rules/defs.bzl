@@ -55,12 +55,18 @@ def _gleam_binary_impl(ctx):
     toolchain = ctx.attrs._toolchain[GleamToolchainInfo]
     project_dir = _project_dir(ctx)
 
+    # `project_dir` renders as a path relative to the project root, which is
+    # only valid as a `cd` target if the script is *invoked* with the project
+    # root as cwd. `buck2 run` doesn't guarantee that -- it preserves
+    # whatever directory the caller was in. `project_dir` and `run_script`
+    # both land as sibling outputs under this target's own output dir, so
+    # self-locate via `$0` instead of trusting the caller's cwd.
     run_script, hidden = ctx.actions.write(
         "run.sh",
         [
             "#!/bin/sh",
             "set -e",
-            cmd_args("cd", project_dir, delimiter = " "),
+            'cd "$(cd "$(dirname "$0")" && pwd)/project"',
             cmd_args(toolchain.compiler.args, "run", "-m", ctx.attrs.module, "--", "\"$@\"", delimiter = " "),
         ],
         is_executable = True,
